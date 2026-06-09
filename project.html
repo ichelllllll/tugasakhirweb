@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michella Putri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- ANIMASI SCROLL (JS TARGET) --- */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- PANEL 1: HERO / JUDUL --- */
+        .panel-hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #121212 0%, #1c1c1c 100%);
+            border-radius: 12px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            border: 1px solid #222;
+        }
+
+        .hero-left {
+            flex: 1;
+            padding: 60px;
+        }
+
+        .hero-left h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-left p {
+            font-size: 1rem;
+            color: #888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-right {
+            flex: 1;
+            align-self: stretch;
+            background: url(aku.jpeg) center/cover no-repeat;
+            opacity: 0.8;
+            transition: transform 0.5s ease;
+        }
+
+        .panel-hero:hover .hero-right {
+            transform: scale(1.03);
+        }
+
+        /* --- PANEL 2: TENTANG SAYA --- */
+        .panel-about {
+            background: #121212;
+            border-radius: 12px;
+            padding: 60px;
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            border: 1px solid #222;
+        }
+
+        .about-left h2, .about-right h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #f0f0f0;
+            border-left: 4px solid #fff;
+            padding-left: 15px;
+        }
+
+        .profile-box {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 150px;
+            background: #2a2a2a; 
+            border-radius: 8px;
+            object-fit: cover;
+            transition: filter 0.3s ease;
+        }
+
+        .profile-img:hover {
+            filter: brightness(1.2);
+        }
+
+        .profile-desc {
+            flex: 1;
+            color: #aaa;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .experience-list {
+            list-style: none;
+        }
+
+        .experience-list li {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .experience-list li strong {
+            display: block;
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .experience-list li span {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* --- PANEL 3: HASIL KARYA --- */
+        .panel-works {
+            background: #121212;
+            border-radius: 12px;
+            padding: 60px;
+            margin-bottom: 40px;
+            border: 1px solid #222;
+        }
+
+        .works-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .works-header h2 {
+            font-size: 1.8rem;
+            border-left: 4px solid #fff;
+            padding-left: 15px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            perspective: 1000px; /* Diperlukan untuk efek 3D JS */
+        }
+
+        .card {
+            background: #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #252525;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.05);
+        }
+
+        .card-img {
+            height: 350px;
+            width: 100%;
+            background: #2a2a2a; 
+            object-fit: cover;
+            pointer-events: none; /* Mencegah gangguan saat hover JS */
+        }
+
+        .card-info {
+            padding: 20px;
+            pointer-events: none;
+        }
+
+        .card-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .card-info p {
+            color: #e67e22; 
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* --- PANEL 4: KONTAK / PENUTUP --- */
+        .panel-footer {
+            background: linear-gradient(185deg, #121212 0%, #080808 100%);
+            border-radius: 12px;
+            padding: 80px 20px;
+            text-align: center;
+            border: 1px solid #222;
+        }
+
+        .panel-footer h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .panel-footer p {
+            color: #888;
+            margin-bottom: 40px;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .contact-item:hover {
+            color: #e67e22;
+            transform: translateY(-3px);
+        }
+
+        /* --- RESPONSIVE LAYOUT (MOBILE) --- */
+        @media (max-width: 768px) {
+            .panel-hero { flex-direction: column; min-height: auto; }
+            .hero-right { height: 250px; }
+            .panel-about { grid-template-columns: 1fr; padding: 40px 20px; }
+            .panel-works { padding: 40px 20px; }
+            .profile-box { flex-direction: column; text-align: center; }
+            .hero-left h1 { font-size: 2.5rem; }
+            .works-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <section class="panel-hero fade-in-section">
+            <div class="hero-left">
+                <p>Portofolio</p>
+                <h1>PORTFOLIO</h1>
+                <p style="margin-top: 40px; color: #fff; font-size: 0.9rem;">Michella Putri</p>
+                <p style="color: #d64262; font-size: 0.8rem; letter-spacing: 0;">Desain Grafis / Poster Designer</p>
+            </div>
+            <div class="hero-right"></div>
+        </section>
+
+        <section class="panel-about fade-in-section">
+            <div class="about-left">
+                <h2>TENTANG SAYA</h2>
+                <div class="profile-box">
+                    <img src="image.png" alt="Foto Profil" class="profile-img">
+                    <div class="profile-desc">
+                        Halo! Perkenalkan nama saya Michella Putri . Saya adalah seorang desainer grafis yang memiliki minat besar dalam dunia visual kreatif, khususnya dalam pembuatan desain poster yang komunikatif dan estetik.
+                    </div>
+                </div>
+            </div>
+            <div class="about-right">
+                <h2>PENGALAMAN</h2>
+                        <strong>Hobi & Kreator Konten Visual Sewaktu-waktu</strong>
+                        <span>Aktif membuat konsep desain poster eksploratif di waktu luang.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="panel-works fade-in-section">
+            <div class="works-header">
+                <h2>HASIL KARYA</h2>
+                <span style="color: #d64262; font-size: 0.9rem;">POSTER SELECTION</span>
+            </div>
+            <div class="gallery">
+                <div class="card">
+                    <img src="sejarah sekiran.png" alt="Poster Juara" class="card-img">
+                    <div class="card-info">
+                        <h3>Poster </h3>
+                     <span style="color:#d64262; font-size:0.85rem">Karya Pertama</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="image1.png" alt="Poster Karya 2" class="card-img">
+                    <div class="card-info">
+                        <h3>Poster</h3>
+                        <span style="color:#d64262; font-size:0.85rem">Karya Kedua</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="image.png" alt="Poster Karya 3" class="card-img">
+                    <div class="card-info">
+                        <h3>Feed ig</h3>
+                        <span style="color:#d64262; font-size:0.85rem">Social Media</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="panel-footer fade-in-section">
+            <h2>TERIMA KASIH</h2>
+            <p>LET'S WORK TOGETHER</p>
+            <div class="contact-grid">
+                <a href="https://instagram.com/ichellax" target="_blank" class="contact-item">📸 @ichellax</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Efek Animasi Muncul saat Scroll (Intersection Observer)
+            const sections = document.querySelectorAll('.fade-in-section');
+            
+            const options = {
+                threshold: 0.15, // Elemen muncul jika 15% bagiannya sudah masuk layar
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Matikan observer setelah animasi jalan sekali
+                    }
+                });
+            }, options);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+
+            // 2. Efek Interaktif Kursor 3D Tilt pada Kartu Hasil Karya
+            const cards = document.querySelectorAll('.card');
+
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left; // Posisi X kursor di dalam kartu
+                    const y = e.clientY - rect.top;  // Posisi Y kursor di dalam kartu
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    // Hitung sudut rotasi (maksimal kemiringan 10 derajat)
+                    const rotateX = ((centerY - y) / centerY) * 10;
+                    const rotateY = ((x - centerX) / centerX) * 10;
+
+                    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                });
+
+                // Reset posisi kartu saat kursor keluar
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

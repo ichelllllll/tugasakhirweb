@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Michella</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #090909;
+      color: white;
+      overflow-x: hidden;
+      font-family: 'Montserrat', sans-serif;
+      position: relative;
+    }
+
+    /* BACKGROUND GLOW FULL LAYAR */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+      radial-gradient(circle at top left, rgba(120,0,20,0.35), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(150,0,30,0.25), transparent 35%);
+      z-index: -2;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.02), transparent);
+      z-index: -1;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1350px;
+      margin: auto;
+      padding: 40px 0;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 0;
+    }
+
+    .background-text {
+      position: absolute;
+      top: 50px;
+      left: 0;
+      font-size: 170px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.03);
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+    }
+
+    .social-side {
+      position: absolute;
+      left: -60px;
+      top: 40%;
+      transform: translateY(-50%) rotate(-90deg);
+      display: flex;
+      gap: 40px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #d9c3b0;
+    }
+
+    .social-side a {
+      color: #d9c3b0;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .social-side a:hover {
+      color: #e67e22;
+    }
+
+    .hero-left h1 {
+      font-size: 100px;
+      line-height: 0.9;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: linear-gradient(to bottom, #fff, #9f9f9f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .hero-left h2 {
+      font-size: 25px;
+      letter-spacing: 12px;
+      color: #b78f77;
+      margin-bottom: 35px;
+    }
+
+    .hero-left p {
+      max-width: 500px;
+      line-height: 1.8;
+      color: #d0c1b5;
+      margin-bottom: 40px;
+    }
+
+    .hero-btn, .contact-btn {
+      padding: 15px 35px;
+      border: none;
+      background: linear-gradient(to right, #6d0015, #a30f2f);
+      color: white;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(180,0,50,0.3);
+      transition: all 0.4s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .hero-btn:hover, .contact-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 50px rgba(255,0,70,0.5);
+    }
+
+    /* HERO IMAGE */
+    .hero-image {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .red-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(170,0,40,0.5), transparent 70%);
+      filter: blur(50px);
+    }
+
+    .hero-image img {
+      width: 420px;
+      height: 580px;
+      object-fit: cover;
+      border-radius: 30px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 40px rgba(180,0,50,0.3), 0 20px 60px rgba(0,0,0,0.5);
+      transition: transform 0.5s ease;
+    }
+
+    .hero-image img:hover {
+      transform: scale(1.03);
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: 70px;
+      margin-bottom: 60px;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #fff;
+      text-align: center;
+    }
+
+    .section-title span {
+      color: #8d142d;
+    }
+
+    /* ABOUT ME */
+    .about {
+      padding: 100px 0;
+    }
+
+    .about-card {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 50px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      padding: 50px;
+      border-radius: 40px;
+      box-shadow: 0 0 40px rgba(255,0,70,0.05);
+      align-items: center;
+    }
+
+    .about-avatar img {
+      width: 100%;
+      height: 400px;
+      border-radius: 30px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .about-content h2 {
+      font-size: 55px;
+      margin-bottom: 25px;
+      letter-spacing: 2px;
+    }
+
+    .about-content p {
+      color: #c8b7ad;
+      line-height: 1.9;
+      margin-bottom: 35px;
+      font-size: 1.05rem;
+    }
+
+    .skills {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .skill {
+      padding: 12px 25px;
+      border-radius: 40px;
+      background: #5d0011;
+      font-size: 14px;
+      color: #f3d7c7;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: transform 0.3s;
+    }
+
+    .skill:hover {
+      transform: translateY(-3px);
+      background: #7a1028;
+    }
+
+    /* HASIL KARYA (PORTFOLIO GRID) */
+    .portfolio {
+      padding: 100px 0;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+    }
+
+    .project {
+      background: #111;
+      border-radius: 35px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid #222;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .project:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 40px rgba(120,0,30,0.4);
+      border-color: #8d142d;
+    }
+
+    /* Custom Image Box agar pas 600x700 */
+    .project img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+    }
+
+    .project-content {
+      padding: 30px;
+      background: #121212;
+    }
+
+    .project-content h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .project-content p {
+      color: #e67e22;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* CONTACT SECTION */
+    .contact {
+      padding: 100px 0 140px 0;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 40px;
+      padding: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .contact-left {
+      text-align: center;
+    }
+
+    .qr {
+      width: 220px;
+      height: 220px;
+      background: white;
+      margin: auto;
+      border-radius: 25px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: black;
+      font-size: 110px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .contact-left h3 {
+      margin-top: 25px;
+      font-size: 24px;
+      letter-spacing: 2px;
+      color: #d9c3b0;
+    }
+
+    .contact-right {
+      text-align: center;
+    }
+
+    .contact-right img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 25px;
+      border: 6px solid #7b0f27;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .contact-right h2 {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .contact-right p {
+      color: #c8b7ad;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    /* RESPONSIVE LAYOUT (MOBILE & TABLET) */
+    @media(max-width:950px){
+      .hero, .about-card, .contact-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero {
+        padding-top: 100px;
+      }
+
+      .hero-left h1 {
+        font-size: 65px;
+      }
+
+      .background-text {
+        font-size: 80px;
+        top: 20px;
+      }
+
+      .hero-image img {
+        width: 100%;
+        height: 480px;
+        margin-top: 40px;
+      }
+
+      .section-title {
+        font-size: 45px;
+      }
+
+      .about-card {
+        padding: 30px 20px;
+      }
+
+      .about-avatar img {
+        height: 350px;
+      }
+
+      .about-content h2 {
+        font-size: 40px;
+      }
+
+      .skills {
+        justify-content: center;
+      }
+
+      .social-side {
+        display: none;
+      }
+      
+      .contact-box {
+        gap: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <section class="hero" id="home">
+      <div class="background-text serif">Portfolio</div>
+
+      <div class="hero-left">
+        <div class="social-side">
+                </div>
+
+        <h1>MICHELLA</h1>
+        <h2>MAHASISWI</h2>
+        <p>Hai, aku Icel. Selamat datang di ruang kreatif digital saya, tempat imajinasi divisualisasikan menjadi karya seni poster modern.</p>
+        
+        <a href="#karya" class="hero-btn">Explore Portfolio</a>
+      </div>
+
+      <div class="hero-image">
+        <div class="red-glow"></div>
+        <img src="aku.jpeg" alt="Michella Profile">
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h1 class="section-title">About <span>Me</span></h1>
+
+      <div class="about-card">
+        <div class="about-avatar">
+          <img src="image.png" alt="Michella Profile">
+        </div>
+
+        <div class="about-content">
+          <h2 class="serif">TENTANG SAYA</h2>
+          <p>Halo! Perkenalkan nama saya Michella. Saya adalah seorang mahasiswi yang memiliki minat besar dalam dunia komunikasi visual dan desain grafis eksploratif. Saya senang menciptakan karya yang bermakna dan estetik di waktu luang.</p>
+          
+          <div class="skills">
+            <div class="skill"><i class="fa-solid fa-Menggambar"></i> Menggambar</div>
+            <div class="skill"><i class="fa-solid fa-Desain grafis"></i> Desain Grafis</div>
+           
+      </div>
+    </section>
+
+    <section class="portfolio" id="karya">
+      <h1 class="section-title">Hasil <span>Karya</span></h1>
+
+      <div class="portfolio-grid">
+        <div class="project">
+          <img src="Sejarah sekiran.png" alt="Poster Sejarah Merdeka">
+          <div class="project-content">
+            <h3>Poster Pertama </h3>
+            <p>Karya poster pertama</p>
+          </div>
+        </div>
+
+        <div class="project">
+          <img src="image1.png" alt="Poster Merajut Keberagaman">
+          <div class="project-content">
+            <h3>Poster Kedua</h3>
+            <p>Karya Kompetisi Juara</p>
+          </div>
+        </div>
+
+        <div class="project">
+          <img src="rawr ventip.png" alt="Feed instagram ">
+          <div class="project-content"> 
+            <h3>Feed Instagram</h3>
+            <p>Social Media</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h1 class="section-title">Contact <span>Me</span></h1>
+
+      <div class="contact-box">
+        <div class="contact-left">
+          <div class="qr">
+            <i class="fa-solid fa-qrcode"></i>
+          </div>
+          <h3>@ichellax</h3>
+        </div>
+
+        <div class="contact-right">
+          <img src="aku.jpeg" alt="Michella Profile">
+          <h2 class="serif">Let's Work Together</h2>
+          <p>Tertarik dengan hasil karya desain saya atau ingin berkolaborasi membuat project visual lainnya? Yuk hubungi saya!</p>
+          
+          <a href="https://instagram.com/ichellax" target="_blank" class="contact-btn">Contact Now</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
